@@ -11,7 +11,7 @@ import com.reuveny.fantasy_manager.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -39,14 +39,12 @@ public class ClubService {
         }
         club.setName(dto.getName());
         club.setLogoUrl(dto.getLogoUrl());
-        if (dto.getCountryId() != null) {
-            Country country = countryService.getCountryById(dto.getCountryId());
-            club.setCountry(country);
-        }
+        Country country = countryService.getCountryById(dto.getCountryId());
+        club.setCountry(country);
         if (dto.getEstablishedAt() != null) {
             club.setEstablishedAt(dto.getEstablishedAt());
         } else {
-            club.setEstablishedAt(LocalDateTime.now());
+            club.setEstablishedAt(LocalDate.now());
         }
         return clubRepository.save(club);
     }
@@ -62,6 +60,11 @@ public class ClubService {
         Club club = getClubById(clubId);
         if (dto.getName() != null && !dto.getName()
                                          .isBlank()) {
+            if (!club.getName()
+                     .equals(dto.getName()) && clubRepository.existsByName(dto.getName())) {
+                throw new ResourceAlreadyExistsException(
+                        "Club name already exists with name: " + dto.getName());
+            }
             club.setName(dto.getName());
         }
         if (dto.getLogoUrl() != null && !dto.getLogoUrl()
@@ -73,5 +76,13 @@ public class ClubService {
             club.setCountry(country);
         }
         return clubRepository.save(club);
+    }
+
+    public List<Club> createClubs(List<ClubCreateDto> dtos) {
+        List<Club> clubs = dtos.stream()
+                               .map((createClubDto) -> createClub(createClubDto))
+                               .toList()
+                ;
+        return clubRepository.saveAll(clubs);
     }
 }

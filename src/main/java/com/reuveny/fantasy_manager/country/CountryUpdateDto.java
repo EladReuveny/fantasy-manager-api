@@ -4,7 +4,6 @@
  */
 package com.reuveny.fantasy_manager.country;
 
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -24,9 +23,5 @@ public class CountryUpdateDto {
     )
     private String isoCode;
 
-    @Pattern(
-            regexp = "^(https?://.*\\.(png|jpg|jpeg|gif|svg|webp)|https?://[\\w\\-./]+|/.*\\.(png|jpg|jpeg|gif|svg|webp)|data:image/(png|jpg|jpeg|gif|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+)$",
-            message = "\"Flag URL Must be a valid image link (http(s), relative path, or base64-encoded image). Supported formats: PNG, JPG, JPEG, GIF, SVG, WEBP.\""
-    )
     private String flagUrl;
 }

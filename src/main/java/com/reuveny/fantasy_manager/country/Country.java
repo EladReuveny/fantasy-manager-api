@@ -7,7 +7,7 @@ package com.reuveny.fantasy_manager.country;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.reuveny.fantasy_manager.club.Club;
-import com.reuveny.fantasy_manager.league.League;
+import com.reuveny.fantasy_manager.competition.Competition;
 import com.reuveny.fantasy_manager.player.Player;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -71,5 +71,5 @@ public class Country {
             orphanRemoval = true
     )
     @JsonIgnoreProperties("country")
-    private List<League> leagues;
+    private List<Competition> competitions;
 }

@@ -52,4 +52,11 @@ public class ClubController {
         return ResponseEntity.noContent()
                              .build();
     }
+
+    @PostMapping("/create-clubs")
+    public ResponseEntity<List<Club>> createClubs(@RequestBody List<@Valid ClubCreateDto> dtos) {
+        List<Club> clubs = clubService.createClubs(dtos);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                             .body(clubs);
+    }
 }

@@ -5,7 +5,10 @@
 package com.reuveny.fantasy_manager.player;
 
 import com.reuveny.fantasy_manager.util.enums.Position;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
@@ -41,10 +44,6 @@ public class PlayerUpdateDto {
     @Positive(message = "Wage must be greater than 0")
     private Double wage;
 
-    @Pattern(
-            regexp = "^(https?://.*\\.(png|jpg|jpeg|gif|svg|webp)|/.*\\.(png|jpg|jpeg|gif|svg|webp)|data:image/(png|jpg|jpeg|gif|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+)$",
-            message = "\"Image URL Must be a valid image link (http(s), relative path, or base64-encoded image). Supported formats: PNG, JPG, JPEG, GIF, SVG, WEBP.\""
-    )
     private String imageUrl;
 
     @Positive(message = "Club ID must be greater than 0")

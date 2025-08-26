@@ -52,4 +52,13 @@ public class CountryController {
         return ResponseEntity.noContent()
                              .build();
     }
+
+    @PostMapping("/create-countries")
+    public ResponseEntity<List<Country>> createCountries(
+            @RequestBody List<@Valid CountryCreateDto> dtos
+    ) {
+        List<Country> countries = countryService.createCountries(dtos);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                             .body(countries);
+    }
 }

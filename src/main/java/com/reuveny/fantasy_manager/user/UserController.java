@@ -32,7 +32,7 @@ public class UserController {
     }
 
     @PostMapping("/sign-up")
-    public ResponseEntity<User> signUpUser(@RequestBody @Valid UserCreateDto dto) {
+    public ResponseEntity<User> signUpUser(@RequestBody @Valid UserSignUpDto dto) {
         User user = userService.signUpUser(dto);
         return ResponseEntity.ok(user);
     }

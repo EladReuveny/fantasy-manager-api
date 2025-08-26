@@ -12,7 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
@@ -44,7 +44,7 @@ public class User {
             updatable = false,
             nullable = false
     )
-    private LocalDateTime createdAt;
+    private LocalDate createdAt;
 
     @OneToOne(
             cascade = CascadeType.ALL,

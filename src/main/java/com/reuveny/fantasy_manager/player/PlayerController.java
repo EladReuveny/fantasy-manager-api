@@ -52,7 +52,6 @@ public class PlayerController {
         return ResponseEntity.noContent()
                              .build();
     }
-
 //    @GetMapping("/search")
 //    public ResponseEntity<List<Player>> searchPlayers(@RequestParam(value = "name",required = false) String name,
 //                                                       @RequestParam(value = "position",required = false) String position) {

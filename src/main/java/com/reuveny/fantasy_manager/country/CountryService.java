@@ -45,8 +45,7 @@ public class CountryService {
     public void deleteCountry(Long countryId) {
         Country country = countryRepository.findById(countryId)
                                            .orElseThrow(() -> new ResourceNotFoundException(
-                                                   "Country not found with id: " + countryId
-                                           ));
+                                                   "Country not found with id: " + countryId));
         countryRepository.delete(country);
     }
 
@@ -65,5 +64,13 @@ public class CountryService {
             country.setFlagUrl(dto.getFlagUrl());
         }
         return countryRepository.save(country);
+    }
+
+    public List<Country> createCountries(List<CountryCreateDto> dtos) {
+        List<Country> countries = dtos.stream()
+                                      .map(countryCreateDto -> createCountry(countryCreateDto))
+                                      .toList()
+                ;
+        return countryRepository.saveAll(countries);
     }
 }

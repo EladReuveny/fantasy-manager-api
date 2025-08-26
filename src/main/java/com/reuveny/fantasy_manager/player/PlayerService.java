@@ -86,6 +86,8 @@ public class PlayerService {
         if (dto.getClubId() != null) {
             Club club = clubService.getClubById(dto.getClubId());
             player.setClub(club);
+        } else {
+            player.setClub(null);
         }
         if (dto.getNationalityId() != null) {
             Country nationality = countryService.getCountryById(dto.getNationalityId());

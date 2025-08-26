@@ -54,12 +54,12 @@ public class Player {
 
     @ManyToOne
     @JoinColumn(name = "club_id")
-    @JsonIgnoreProperties({"players", "leagues", "country"})
+    @JsonIgnoreProperties({"players", "competitions", "country"})
     private Club club;
 
     @ManyToOne
     @JoinColumn(name = "country_id", nullable = false)
-    @JsonIgnoreProperties({"players", "clubs", "leagues"})
+    @JsonIgnoreProperties({"players", "clubs", "competitions"})
     private Country nationality;
 
     @ManyToMany(mappedBy = "players")

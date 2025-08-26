@@ -46,6 +46,7 @@ public class UserTeam {
     @Column(nullable = false)
     private Integer rank;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Formation formation = Formation.FOUR_THREE_THREE;
 

@@ -7,11 +7,11 @@ package com.reuveny.fantasy_manager.club;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Data
 public class ClubCreateDto {
-    @NotNull
+    @NotBlank(message = "Name is required")
     @Size(
             min = 1,
             max = 50,
@@ -20,10 +20,6 @@ public class ClubCreateDto {
     private String name;
 
     @NotBlank(message = "Logo URL is required")
-    @Pattern(
-            regexp = "^(https?://.*\\.(png|jpg|jpeg|gif|svg|webp)|https?://[\\w\\-./]+|/.*\\.(png|jpg|jpeg|gif|svg|webp)|data:image/(png|jpg|jpeg|gif|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+)$",
-            message = "\"Logo URL Must be a valid image link (http(s), relative path, or base64-encoded image). Supported formats: PNG, JPG, JPEG, GIF, SVG, WEBP.\""
-    )
     private String logoUrl;
 
     @NotNull(message = "Country ID is required")
@@ -31,5 +27,5 @@ public class ClubCreateDto {
     private Long countryId;
 
     @PastOrPresent(message = "Established at must be in the past or present")
-    private LocalDateTime establishedAt;
+    private LocalDate establishedAt;
 }

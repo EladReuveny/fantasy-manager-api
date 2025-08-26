@@ -12,8 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
@@ -35,7 +34,7 @@ public class UserService {
                                      "User is not found with id: " + userId));
     }
 
-    public User signUpUser(UserCreateDto dto) {
+    public User signUpUser(UserSignUpDto dto) {
         User user = new User();
         if (userRepository.existsByEmail(dto.getEmail())) {
             throw new ResourceAlreadyExistsException(
@@ -49,8 +48,8 @@ public class UserService {
         } else {
             user.setRole(Role.USER);
         }
-        LocalDateTime currentTime = LocalDateTime.now()
-                                                 .truncatedTo(ChronoUnit.SECONDS);
+        LocalDate currentTime = LocalDate.now();
+
         user.setCreatedAt(currentTime);
         UserTeam userTeam = new UserTeam();
         if (userRepository.existsByUserTeamName(dto.getUserTeamName())) {

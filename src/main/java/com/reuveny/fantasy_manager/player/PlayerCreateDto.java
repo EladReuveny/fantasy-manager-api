@@ -48,10 +48,6 @@ public class PlayerCreateDto {
     private Double wage;
 
     @NotBlank(message = "Image URL is required")
-    @Pattern(
-            regexp = "^(https?://.*\\.(png|jpg|jpeg|gif|svg|webp)|/.*\\.(png|jpg|jpeg|gif|svg|webp)|data:image/(png|jpg|jpeg|gif|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+)$",
-            message = "\"Image URL Must be a valid image link (http(s), relative path, or base64-encoded image). Supported formats: PNG, JPG, JPEG, GIF, SVG, WEBP.\""
-    )
     private String imageUrl;
 
     @Positive(message = "Club ID must be greater than 0")

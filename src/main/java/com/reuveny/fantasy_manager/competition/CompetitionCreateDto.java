@@ -2,15 +2,17 @@
  * @package fantasy-manager
  * @author Elad Reuveny
  */
-package com.reuveny.fantasy_manager.league;
+package com.reuveny.fantasy_manager.competition;
 
+import com.reuveny.fantasy_manager.util.enums.CompetitionType;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.List;
 
 @Data
-public class LeagueCreateDto {
+public class CompetitionCreateDto {
     @NotBlank(message = "Name is required")
     @Size(
             min = 1,
@@ -20,15 +22,16 @@ public class LeagueCreateDto {
     private String name;
 
     @NotBlank(message = "Logo URL is required")
-    @Pattern(
-            regexp = "^(https?://.*\\.(png|jpg|jpeg|gif|svg|webp)|https?://[\\w\\-./]+|/.*\\.(png|jpg|jpeg|gif|svg|webp)|data:image/(png|jpg|jpeg|gif|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+)$",
-            message = "\"Logo URL Must be a valid image link (http(s), relative path, or base64-encoded image). Supported formats: PNG, JPG, JPEG, GIF, SVG, WEBP.\""
-    )
     private String logoUrl;
 
     @PastOrPresent(message = "Established at must be in the past or present")
-    private LocalDateTime establishedAt;
+    private LocalDate establishedAt;
+
+    @NotNull(message = "Competition type is required")
+    private CompetitionType competitionType;
 
     @Positive(message = "Country ID must be greater than 0")
     private Long countryId;
+
+    private List<Long> clubsIds;
 }
